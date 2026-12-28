@@ -2,7 +2,7 @@
 
 ## 1. The Harness Mental Model
 - **Model + Harness = Coding Agent**
-- **Harness (`OpenCode` / `nutanix-harness`):** Terminal UI, file tools (`read`, `edit`, `bash`), rules, skills, subagents, and MCP connectors.
+- **Harness (`OpenCode`):** Terminal UI, file tools (`read`, `edit`, `bash`), rules, skills, subagents, and MCP connectors.
 - **Model (`Muse-Ember`, `muse-spark-816b`, `qwen3.5:9b`):** The AI brain generating decisions and code.
 
 ---
