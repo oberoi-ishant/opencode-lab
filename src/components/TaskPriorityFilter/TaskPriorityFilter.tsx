@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import styles from './TaskPriorityFilter.module.css'
 
@@ -38,6 +38,10 @@ const STATUS_FILTERS = [
 ] as const
 
 function TaskPriorityFilter({ tasks = SAMPLE_TASKS }: TaskPriorityFilterProps) {
+  const baseId = useId().replace(/:/g, '')
+  const headingId = `${baseId}-heading`
+  const searchInputId = `${baseId}-task-search`
+  const searchHintId = `${baseId}-task-search-hint`
   const [searchQuery, setSearchQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState<(typeof STATUS_FILTERS)[number]['value']>('all');
 
@@ -63,48 +67,57 @@ function TaskPriorityFilter({ tasks = SAMPLE_TASKS }: TaskPriorityFilterProps) {
   }
 
   return (
-    <section className={styles.widget} aria-label="Task priority filter">
-      <h1 className={styles.heading}>Tasks</h1>
+    <section className={styles.widget} aria-labelledby={headingId}>
+      <div className={styles.toolbar}>
+        <h2 id={headingId} className={styles.heading}>
+          <span className={styles.headingPrefix} aria-hidden="true">{'//'}</span> Tasks
+        </h2>
 
-      <div className={styles.searchGroup}>
-        <label className={styles.label} htmlFor="task-search">
-          Search tasks
-        </label>
-        <input
-          id="task-search"
-          className={styles.searchInput}
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          onKeyDown={handleSearchKeyDown}
-          placeholder="Search by task title…"
-          autoComplete="off"
-        />
-        <p className={styles.hint}>Press <kbd>Esc</kbd> to clear the search.</p>
+        <div className={styles.searchGroup}>
+          <label className={styles.label} htmlFor={searchInputId}>
+            Search
+          </label>
+          <input
+            id={searchInputId}
+            aria-describedby={searchHintId}
+            className={styles.searchInput}
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            onKeyDown={handleSearchKeyDown}
+            placeholder="Search by task title…"
+            autoComplete="off"
+          />
+          <p id={searchHintId} className={styles.hint}><kbd>Esc</kbd> clears</p>
+        </div>
+
+        <div className={styles.pills} role="group" aria-label="Filter by status">
+          {STATUS_FILTERS.map((filter) => {
+            const isSelected = activeFilter === filter.value
+            return (
+              <button
+                key={filter.value}
+                type="button"
+                className={`${styles.pill} ${isSelected ? styles.pillActive : ''}`}
+                aria-pressed={isSelected}
+                onClick={() => setActiveFilter(filter.value)}
+              >
+                {filter.label}
+              </button>
+            )
+          })}
+        </div>
+
+        <p className={styles.resultCount} aria-live="polite">
+          {filteredTasks.length} {filteredTasks.length === 1 ? 'task' : 'tasks'} shown
+        </p>
       </div>
 
-      <div className={styles.pills} role="group" aria-label="Filter by status">
-        {STATUS_FILTERS.map((filter) => {
-          const isSelected = activeFilter === filter.value
-          return (
-            <button
-              key={filter.value}
-              type="button"
-              className={`${styles.pill} ${isSelected ? styles.pillActive : ''}`}
-              aria-pressed={isSelected}
-              onClick={() => setActiveFilter(filter.value)}
-            >
-              {filter.label}
-            </button>
-          )
-        })}
-      </div>
-
-      <p className={styles.resultCount} aria-live="polite">
-        {filteredTasks.length} {filteredTasks.length === 1 ? 'task' : 'tasks'} shown
-      </p>
-
-      {filteredTasks.length === 0 ? (
+      {tasks.length === 0 ? (
+        <div className={styles.emptyState}>
+          <p>No tasks yet.</p>
+        </div>
+      ) : filteredTasks.length === 0 ? (
         <div className={styles.emptyState}>
           <p>No tasks match your search and filter.</p>
           <button type="button" className={styles.resetButton} onClick={handleResetFilters}>
@@ -115,7 +128,11 @@ function TaskPriorityFilter({ tasks = SAMPLE_TASKS }: TaskPriorityFilterProps) {
         <ul className={styles.taskList}>
           {filteredTasks.map((task) => (
             <li key={task.id} className={styles.taskItem}>
-              <span className={styles.taskTitle}>{task.title}</span>
+              <span
+                className={`${styles.taskTitle} ${task.status === 'completed' ? styles.taskTitleCompleted : ''}`}
+              >
+                {task.title}
+              </span>
               <span className={styles.badges}>
                 <span className={`${styles.badge} ${PRIORITY_BADGE_CLASS[task.priority]}`}>
                   {task.priority}
