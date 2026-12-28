@@ -1,0 +1,213 @@
+.widget {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 20px;
+  text-align: left;
+  font-size: 15px;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  background: #18181b;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+}
+
+.heading {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: #fafafa;
+}
+
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #fafafa;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+}
+
+.searchInput::placeholder {
+  color: #a1a1aa;
+}
+
+.searchInput:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 1px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.hint kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  background: #27272a;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pill {
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d4d4d8;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: #32323a;
+  border-color: #c084fc;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 1px;
+}
+
+.pillActive {
+  color: #fff;
+  font-weight: 600;
+  background: #09090b;
+  border-color: #a1a1aa;
+}
+
+.resultCount {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #202024;
+  border: 1px solid #32323a;
+  border-radius: 8px;
+}
+
+.taskTitle {
+  font-size: 14px;
+  color: #f4f4f5;
+}
+
+.badges {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.badge {
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  border-radius: 999px;
+  border: 1px solid #3f3f46;
+}
+
+.priorityHigh {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.priorityMedium {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.priorityLow {
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.18);
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.statusCompleted {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.statusActive {
+  color: #e4e4e7;
+  background: #27272a;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 0 4px;
+  font-size: 14px;
+}
+
+.resetButton {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #9333ea;
+  border: 1px solid #9333ea;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  background: #7e22ce;
+}
+
+.resetButton:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
